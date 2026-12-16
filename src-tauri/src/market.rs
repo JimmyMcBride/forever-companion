@@ -362,7 +362,9 @@ fn normalize(raw: Value) -> Result<Value, String> {
         if let Some(hours) = row["v"].as_array().filter(|v| v.len() >= 24) {
             let recent = &hours[hours.len() - 24..];
             let lower = recent
-                .chunks_exact(12)
+                .as_chunks::<12>()
+                .0
+                .iter()
                 .map(|half| {
                     half.iter()
                         .filter_map(Value::as_u64)
