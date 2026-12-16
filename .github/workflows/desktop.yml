@@ -110,9 +110,62 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  draft:
+  sign:
     needs: desktop
-    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.draft_beta && github.ref == 'refs/heads/main')
+    if: vars.WINDOWS_SIGNING == 'enabled' && (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && github.event_name != 'pull_request'
+    runs-on: windows-2022
+    environment: windows-signing
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.desktop.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: forever-companion-${{ env.VERSION }}-Windows-x86_64
+          path: installer
+      - name: Check unsigned input
+        shell: pwsh
+        run: |
+          $name = "forever-companion-$env:VERSION-x86_64-setup.exe"
+          $hash = (Get-FileHash "installer/$name" -Algorithm SHA256).Hash.ToLower()
+          if ((Get-Content installer/SHA256SUMS-Windows) -ne "$hash  $name") { throw 'Checksum mismatch' }
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\installer\forever-companion-${{ env.VERSION }}-x86_64-setup.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Require valid timestamped Authenticode and regenerate checksum
+        shell: pwsh
+        run: |
+          $name = "forever-companion-$env:VERSION-x86_64-setup.exe"
+          $signature = Get-AuthenticodeSignature "installer/$name"
+          if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw 'Invalid signature or timestamp' }
+          $hash = (Get-FileHash "installer/$name" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Set-Content -Encoding ascii installer/SHA256SUMS-Windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-windows
+          path: installer/
+          if-no-files-found: error
+
+  release:
+    needs: [desktop, sign]
+    if: >-
+      !cancelled() && needs.desktop.result == 'success' &&
+      (needs.sign.result == 'success' || (needs.sign.result == 'skipped' && vars.WINDOWS_SIGNING == '')) &&
+      (github.ref_type == 'tag' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.draft_beta)))
+    concurrency: companion-publication
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -124,6 +177,11 @@ jobs:
           pattern: forever-companion-${{ env.VERSION }}-*-x86_64
           merge-multiple: true
           path: candidates
+      - uses: actions/download-artifact@v4
+        if: needs.sign.result == 'success'
+        with:
+          name: signed-windows
+          path: candidates
       - name: Verify exact candidate set
         working-directory: candidates
         run: |
@@ -131,7 +189,36 @@ jobs:
           name="forever-companion-$VERSION"
           sha256sum "$name-source.tar.gz" "$name-x86_64.tar.gz" "$name-x86_64.AppImage" | diff -u SHA256SUMS -
           sha256sum "$name-x86_64-setup.exe" | diff -u <(tr -d '\r' < SHA256SUMS-Windows) -
+      - name: Publish rolling main preview
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        working-directory: candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SIGNED: ${{ needs.sign.result == 'success' }}
+        run: |
+          set -euo pipefail
+          if [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit superseded this preview."
+            exit 0
+          fi
+          name="forever-companion-$VERSION"
+          tag="main-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT-${GITHUB_SHA:0:8}"
+          sha256sum "$name-x86_64.AppImage" "$name-x86_64-setup.exe" > SHA256SUMS-preview
+          warning="**Windows installer is unsigned.** Windows may warn about an unknown publisher. Wait for a signed build if unsure."
+          if [[ "$SIGNED" == true ]]; then warning="The Windows installer has a verified, timestamped Authenticode signature."; fi
+          cat > notes.md <<NOTES
+          $warning
+
+          Development preview from $GITHUB_SHA. Back up settings and exports before testing. Requires Forever Market Watch 0.6.x for sync.
+          Choose the x86-64 setup.exe for Windows or AppImage for Linux. Verify SHA256SUMS-preview and make the AppImage executable. Source archives are for developers.
+          [Installation and recovery](https://github.com/$GH_REPO/blob/$GITHUB_SHA/docs/support.md)
+          NOTES
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Forever Companion $VERSION · main build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            --notes-file notes.md "$name-x86_64.AppImage" "$name-x86_64-setup.exe" SHA256SUMS-preview
       - name: Stage beta for maintainer review
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         working-directory: candidates
         env:
           GH_TOKEN: ${{ github.token }}

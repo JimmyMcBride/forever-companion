@@ -1,8 +1,8 @@
 # Forever Companion delivery
 
-The desktop workflow tests Linux and Windows. Pull requests run checks with read-only repository access. Every push or merge to main also builds the Linux AppImage and Windows NSIS installer and uploads per-platform Actions artifacts with SHA-256 checksums. Manual runs and release tags additionally exercise the Arch recipes. A matching version tag such as `v0.2.0` also stages a draft prerelease once both platforms pass. Alternatively, dispatch from main with **draft_beta** enabled to create a new tag for the checked commit and stage the draft. Only the final job has repository write permission. Protect main and version tags. A failed draft may leave a tag. Verify its commit and retry against that tag after reviewing any partial draft. Never move or recreate an existing tag.
+The desktop workflow tests Linux and Windows. Pull requests run checks with read-only repository access. Every push or merge to main also builds the Linux AppImage and Windows NSIS installer and uploads per-platform Actions artifacts with SHA-256 checksums. Manual runs and release tags additionally exercise the Arch recipes. A matching version tag such as `v0.2.0` also stages a draft prerelease once both platforms pass. Alternatively, dispatch from main with **draft_beta** enabled to create a new tag for the checked commit and stage the draft. Only the release job has repository write permission. Protect main and version tags. A failed draft may leave a tag. Verify its commit and retry against that tag after reviewing any partial draft. Never move or recreate an existing tag.
 
-The draft contains only the two Linux tarballs, AppImage, Windows installer and two verified checksum lists. Arch recipes remain in CI artifacts. Publication and AUR submission are manual. Follow the [beta approval checklist](../docs/beta.md).
+The draft contains only the two Linux tarballs, AppImage, Windows installer and two verified checksum lists. Arch recipes remain in CI artifacts. Publication of versioned drafts and AUR submission are manual. Follow the [beta approval checklist](../docs/beta.md).
 
 ## Release checks
 
@@ -45,3 +45,11 @@ Run `npm ci` and `npm run tauri build -- --ci --bundles nsis -- --locked` on Win
 ## macOS
 
 No macOS workflow, DMG or public download is enabled. First validate native game discovery, file permissions, update and rollback behavior, sign-in registration and removal, notifications and menu-bar controls on actual hardware. Validate signing, notarization and Gatekeeper separately for each supported architecture.
+
+## Main previews and Windows signing
+
+Every successful main push that still matches the branch head publishes a separate prerelease with both verified desktop packages and SHA256SUMS-preview. The main tag records run number, attempt and abbreviated commit. Keep versioned releases separate. A failed build leaves earlier downloads intact.
+
+Windows installers default to unsigned previews with an explicit warning. To enable [Microsoft Artifact Signing](https://github.com/Azure/artifact-signing-action/blob/v2.0.0/docs/OIDC.md), complete public trust identity validation and create a certificate profile. Grant the signing identity the Artifact Signing Certificate Profile Signer role only on that profile. Use GitHub OIDC with audience `api://AzureADTokenExchange` and subject `repo:JimmyMcBride/forever-companion:environment:windows-signing`. Restrict that GitHub environment to trusted main and protected version tags.
+
+Set environment variables in GitHub Actions for `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `SIGNING_ENDPOINT`, `SIGNING_ACCOUNT` and `SIGNING_PROFILE`. Set the repository Actions variable `WINDOWS_SIGNING` to `enabled` last. Use a manual main build without draft creation to test. Confirm the timestamp, publisher and SHA-256 of the signed-windows artifact on a clean Windows machine. The job signs the NSIS installer only. Original build artifacts remain unsigned. Signing failures block publication. No certificate file or client secret belongs in the repository.

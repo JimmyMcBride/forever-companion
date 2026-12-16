@@ -2,6 +2,10 @@
 
 Companion is optional. Forever Market Watch can scan and record prices in game without a desktop app. Forever Grind can use another provider or vendor values. This build connects to **one WoW Forever installation with Market Watch 0.6.x**, interface 16001. Hourly imports cover **US Normal Alliance** only. The desktop app needs no game login.
 
+## Main previews
+
+Choose a published [main build](https://github.com/JimmyMcBride/forever-companion/releases) by build number and commit. Use the SHA256SUMS-preview file from the same build. Check both downloads together on Linux with `sha256sum -c SHA256SUMS-preview --ignore-missing` or compare the hash of your individual file. Windows setup files are unsigned unless the release explicitly confirms signing. Windows may display an unknown publisher warning. Wait for a signed release if unsure. Keep your previous build and a matching backup. Main previews are experimental and require manual upgrades.
+
 ## Install a beta
 
 Use only a published [official release](https://github.com/JimmyMcBride/forever-companion/releases) that lists your system. If none exists, wait for the beta. Windows and Linux x86-64 are the initial targets. macOS has no package. Use one installation method.

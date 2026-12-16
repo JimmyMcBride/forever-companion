@@ -12,7 +12,9 @@ Forever Companion brings optional desktop features to the Forever addon family. 
 
 ## Development builds
 
-Every push to main starts a [GitHub Actions build](https://github.com/JimmyMcBride/forever-companion/actions/workflows/desktop.yml?query=branch%3Amain). Sign in to GitHub, choose a successful run and download the artifact for your OS. Extract the ZIP and verify the SHA-256 checksum before using the AppImage or Windows setup file. Treat unsigned installers as test builds. Back up your settings and exports before testing. For reviewed releases, see [GitHub Releases](https://github.com/JimmyMcBride/forever-companion/releases).
+[Download a main preview from GitHub Releases](https://github.com/JimmyMcBride/forever-companion/releases). Open the newest successful main build. Choose the Windows x86-64 setup.exe or Linux x86-64 AppImage and verify it against SHA256SUMS-preview. **Windows previews are unsigned unless the release explicitly confirms a signature.** Wait for signing if you are unsure.
+
+Each push or merge starts a [build](https://github.com/JimmyMcBride/forever-companion/actions/workflows/desktop.yml?query=branch%3Amain). Previews identify the exact commit even when several builds share a version number. They can contain untested changes. Back up settings and exports before installing. Companion’s update checker follows stable releases only.
 
 ## Try the app
 
