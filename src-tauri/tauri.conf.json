@@ -1,0 +1,34 @@
+{
+  "$schema":"https://schema.tauri.app/config/2",
+  "productName":"Forever Companion",
+  "identifier":"com.jimmymcbride.forevercompanion",
+  "version":"0.2.0",
+  "build":{
+    "beforeDevCommand":"npm run dev",
+    "devUrl":"http://127.0.0.1:1420",
+    "beforeBuildCommand":"npm run build",
+    "frontendDist":"../dist"
+  },
+  "app":{
+    "windows":[{"label":"main","title":"Forever Companion","width":890,"height":680,"minWidth":520,"minHeight":540,"center":true}],
+    "security":{"csp":"default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: asset:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'"}
+  },
+  "bundle":{
+    "active":true,
+    "targets":["appimage","nsis"],
+    "icon":["icons/icon.png","icons/icon.ico"],
+    "resources":{
+      "../LICENSE":"LICENSE",
+      "../CREDITS.md":"CREDITS.md",
+      "../THIRD_PARTY_NOTICES.txt":"THIRD_PARTY_NOTICES.txt"
+    },
+    "category":"Utility",
+    "shortDescription":"Optional market data and price alerts for WoW Forever",
+    "windows":{
+      "nsis":{
+        "installMode":"currentUser",
+        "installerHooks":"../packaging/windows.nsh"
+      }
+    }
+  }
+}

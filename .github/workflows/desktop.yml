@@ -1,0 +1,151 @@
+name: Desktop checks and release candidates
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      draft_beta:
+        description: Create a new version tag from main and stage a private beta draft
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check release inputs
+        id: release
+        shell: bash
+        run: |
+          node packaging/check.mjs
+          version=$(node -p 'require("./package.json").version')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Install native Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev libfuse2 patchelf file xdg-utils desktop-file-utils
+      - name: Install locked frontend
+        run: npm ci
+      - name: Build interface
+        run: npm run build
+      - name: Test desktop backend
+        shell: bash
+        working-directory: src-tauri
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          cargo +stable fmt --check
+          cargo +stable test --locked
+          cargo +stable clippy --locked --all-targets -- -D warnings
+      - name: Exercise interface
+        if: runner.os == 'Linux'
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Build Linux artifacts
+        if: runner.os == 'Linux' && github.event_name != 'pull_request'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+          NO_STRIP: 'true'
+        run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build/home --remap-path-prefix=$PWD=/build/forever-companion"
+          npm run tauri build -- --ci --bundles appimage -- --locked
+          bash packaging/linux.sh
+          stage=$(mktemp -d)
+          tar -xzf "src-tauri/target/packages/$VERSION/forever-companion-$VERSION-source.tar.gz" -C "$stage"
+          (cd "$stage/forever-companion-$VERSION" && node packaging/check.mjs)
+          out="$PWD/src-tauri/target/packages/$VERSION"
+          test -x "$out/forever-companion-$VERSION-x86_64.AppImage"
+          (cd "$out" && sha256sum -c SHA256SUMS)
+      - name: Verify Arch packages for versioned and manual builds
+        if: runner.os == 'Linux' && (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag')
+        run: |
+          out="$PWD/src-tauri/target/packages/$VERSION"
+          docker run --rm -v "$PWD:/repo:ro" -v "$out:/release" -w /repo \
+            -e BUILD_UID="$(id -u)" archlinux:base-devel bash -ec '
+              pacman -Syu --noconfirm --needed nodejs npm rust desktop-file-utils webkit2gtk-4.1 libayatana-appindicator hicolor-icon-theme xdg-utils
+              useradd -m -u "$BUILD_UID" builder
+              runuser -u builder -- env BUILD_SOURCE=1 CHECK_DEPS=1 bash packaging/verify-aur.sh /release
+            '
+      - name: Build Windows installer
+        if: runner.os == 'Windows' && github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          $env:RUSTFLAGS = "--remap-path-prefix=$HOME=C:\build\home --remap-path-prefix=$PWD=C:\build\forever-companion"
+          npm run tauri build -- --ci --bundles nsis -- --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem 'src-tauri/target/release/bundle/nsis/*-setup.exe')
+          if ($files.Count -ne 1) { throw 'Expected a single NSIS installer' }
+          $directory = New-Item -Type Directory -Path "src-tauri/target/packages/$env:VERSION" -Force
+          $name = "forever-companion-$env:VERSION-x86_64-setup.exe"
+          Copy-Item $files[0].FullName "$directory/$name"
+          $hash = (Get-FileHash "$directory/$name" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Set-Content -Encoding ascii "$directory/SHA256SUMS-Windows"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: forever-companion-${{ env.VERSION }}-${{ runner.os }}-x86_64
+          path: src-tauri/target/packages/${{ env.VERSION }}/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  draft:
+    needs: desktop
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.draft_beta && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.desktop.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: forever-companion-${{ env.VERSION }}-*-x86_64
+          merge-multiple: true
+          path: candidates
+      - name: Verify exact candidate set
+        working-directory: candidates
+        run: |
+          set -euo pipefail
+          name="forever-companion-$VERSION"
+          sha256sum "$name-source.tar.gz" "$name-x86_64.tar.gz" "$name-x86_64.AppImage" | diff -u SHA256SUMS -
+          sha256sum "$name-x86_64-setup.exe" | diff -u <(tr -d '\r' < SHA256SUMS-Windows) -
+      - name: Stage beta for maintainer review
+        working-directory: candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          name="forever-companion-$VERSION"
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            gh api --method POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+          fi
+          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$tag" --verify-tag --draft --prerelease \
+            --title "Forever Companion $VERSION beta" \
+            --notes "Review required. Built from $GITHUB_SHA. Confirm signing, notices, tested platforms, known issues and rollback before publication." \
+            "$name-source.tar.gz" "$name-x86_64.tar.gz" "$name-x86_64.AppImage" \
+            "$name-x86_64-setup.exe" SHA256SUMS SHA256SUMS-Windows

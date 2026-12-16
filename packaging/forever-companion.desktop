@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Forever Companion
+Comment=Sync market data for WoW Forever
+Exec=forever-companion
+Icon=forever-companion
+Terminal=false
+Categories=Utility;
+StartupNotify=true

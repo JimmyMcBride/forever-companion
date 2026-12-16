@@ -1,0 +1,22 @@
+pkgname=forever-companion-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Optional market data and price alerts for WoW Forever (prebuilt)'
+arch=('x86_64')
+license=('MIT')
+url='https://github.com/JimmyMcBride/forever-companion'
+depends=('gcc-libs' 'glibc' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'webkit2gtk-4.1' 'xdg-utils')
+provides=("forever-companion=$pkgver")
+conflicts=('forever-companion')
+options=('!strip')
+source=("$url/releases/download/v$pkgver/forever-companion-$pkgver-x86_64.tar.gz")
+sha256sums=('@SHA256@')
+
+package() {
+    cd "forever-companion-$pkgver"
+    install -Dm755 forever-companion "$pkgdir/usr/bin/forever-companion"
+    install -Dm644 forever-companion.desktop "$pkgdir/usr/share/applications/forever-companion.desktop"
+    install -Dm644 icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/forever-companion.png"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE CREDITS.md THIRD_PARTY_NOTICES.txt
+    install -Dm644 /dev/null "$pkgdir/usr/share/forever-companion/aur"
+}
