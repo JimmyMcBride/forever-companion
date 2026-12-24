@@ -11,7 +11,7 @@ Choose a published [main build](https://github.com/JimmyMcBride/forever-companio
 Use only a published [official release](https://github.com/JimmyMcBride/forever-companion/releases) that lists your system. If none exists, wait for the beta. Windows and Linux x86-64 are the initial targets. macOS has no package. Use one installation method.
 
 1. Install the Forever Market Watch addon under `_forever_/Interface/AddOns`. Check that the addon loads in game. Exit WoW.
-2. Download the matching package and checksum list. On Windows run `Get-FileHash -Algorithm SHA256 .\forever-companion-0.2.0-x86_64-setup.exe` in PowerShell and compare with `SHA256SUMS-Windows`. On Linux run `sha256sum forever-companion-0.2.0-x86_64.AppImage` and compare with `SHA256SUMS`. Stop on any mismatch. Checksums detect corruption. Verify the download source and Windows signature separately.
+2. Download the matching package and checksum list. On Windows run `Get-FileHash -Algorithm SHA256 .\forever-companion-0.3.0-x86_64-setup.exe` in PowerShell and compare with `SHA256SUMS-Windows`. On Linux run `sha256sum forever-companion-0.3.0-x86_64.AppImage` and compare with `SHA256SUMS`. Stop on any mismatch. Checksums detect corruption. Verify the download source and Windows signature separately.
 3. On Windows run the per-user installer. On Linux move the AppImage to a stable folder, grant execute permission in file properties and open it. Arch package users should use their existing package manager.
 4. Confirm the installation path. Start with **Sync once**, then **Sync now**. Check **Data age** and the item count. Start WoW or use `/reload` after combat and pending scans finish. Open `/fmw companion` and compare the market and time.
 5. To check hourly, enable **Keep updated**. Startup at sign-in, alerts and reminders are separate choices. **Quit** exits even when closing the window would leave it running.
@@ -25,7 +25,7 @@ Use only a published [official release](https://github.com/JimmyMcBride/forever-
 
 ## Upgrade, remove or revert
 
-Before changing versions, disable **Start at sign-in**, quit Companion and exit WoW. Retain the old installer or executable, both generated files (`MarketData.lua` and `PriceHistoryData.lua` inside the addon), and a private backup of the entire Companion data folder, including SQLite sidecar files. On Windows look under `%LOCALAPPDATA%\com.jimmymcbride.forevercompanion`. Linux uses `$XDG_DATA_HOME/com.jimmymcbride.forevercompanion`, normally under `~/.local/share`. Back up WoW settings separately before changing addons.
+Before changing versions, disable **Start at sign-in**, quit Companion and exit WoW. Retain the old installer or executable, generated files (`MarketData.lua`, `PriceHistoryData.lua` and `MarketHistoryData.lua` inside the addon), and a private backup of the entire Companion data folder, including SQLite sidecar files. On Windows look under `%LOCALAPPDATA%\com.jimmymcbride.forevercompanion`. Linux uses `$XDG_DATA_HOME/com.jimmymcbride.forevercompanion`, normally under `~/.local/share`. Back up WoW settings separately before changing addons.
 
 Run the new Windows installer or replace the Linux image at the original path. On Arch use the package manager. Verify the target, data age, reload and watchlist before re-enabling startup.
 

@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod alerts;
+mod archive;
 mod history;
 mod startup;
 mod tray;
@@ -34,6 +35,7 @@ fn now() -> i64 {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct State {
+    market_history: bool,
     background: bool,
     paused: bool,
     startup: bool,
@@ -121,6 +123,10 @@ impl Desktop {
             target
         });
         let mut state = State {
+            market_history: match &target {
+                Some(t) => self.store.load(&format!("market_history:{}", t.path))?,
+                None => false,
+            },
             background: self.store.load("background")?,
             paused: self.store.load("paused")?,
             startup: false,
@@ -275,6 +281,25 @@ fn stop_background(d: &Desktop, app: &AppHandle) -> Result<()> {
     }
     d.store.put("background", &false)?;
     d.store.put("paused", &false)
+}
+#[tauri::command]
+async fn market_history(app: AppHandle, enabled: bool) -> Result<State> {
+    change(app, move |d, _| {
+        let target = d.confirmed()?;
+        let addon = addon_path(&target);
+        if enabled {
+            archive::check(&addon)?;
+            if market::inspect(&addon)?.is_some() {
+                archive::record(&addon, &d.dir, &target.path)?;
+            }
+        } else {
+            archive::clear(&addon, &d.dir, &target.path)?;
+        }
+        d.store
+            .put(&format!("market_history:{}", target.path), &enabled)?;
+        d.status()
+    })
+    .await
 }
 #[tauri::command]
 async fn background(app: AppHandle, enabled: bool) -> Result<State> {
@@ -450,6 +475,7 @@ fn main() {
             browse,
             open_dashboard,
             reload_notice,
+            market_history,
             background,
             pause,
             startup,

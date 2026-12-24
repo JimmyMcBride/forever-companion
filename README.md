@@ -1,6 +1,6 @@
 # Forever Companion
 
-**0.2.0 beta candidate · Awaiting release verification**
+**0.3.0 beta candidate · Awaiting release verification**
 
 [Installation, help and recovery](docs/support.md) · [Beta checklist and listing](docs/beta.md) · [MIT license](LICENSE) · [Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
@@ -25,6 +25,12 @@ Each push or merge starts a [build](https://github.com/JimmyMcBride/forever-comp
 5. **Settings** lets you change the target, recheck an installation, or turn off the integration. Start at sign-in and desktop alerts are optional and off by default. **Quit** stops Companion, including background checks.
 
 Last success records a Companion download or cache restoration. Data age uses the original market observation time. An existing watcher can supply a fresh snapshot before Companion records its first success. Next check means the earliest eligible download. If an installation moved, confirm its new location. Repair an incomplete addon or restore write permissions before retrying.
+
+## Optional market-wide history
+
+With Market Watch 0.6.8 or newer, enable **Settings → General → Market-wide history** for the selected game. This is off by default. Companion stores each available US Normal Alliance item’s lowest ask from successful syncs in local SQLite. It keeps 168 hourly and 90 daily buckets. Skipped syncs leave gaps. No additional requests are needed. Expect tens of megabytes of storage on a busy market, plus game memory for the export.
+
+Restart WoW after the addon upgrade. After syncing, use `/reload`, search for any item in Market Watch and open its Companion chart. Turning the option off deletes this installation’s optional history and clears `MarketHistoryData.lua`. Watchlist history remains separate.
 
 ## Development
 

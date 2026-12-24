@@ -4,7 +4,7 @@ import type {State, Candidate} from '../src/client'
 const game:Candidate={path:'C:\\Games\\World of Warcraft\\_forever_',version:'0.6.0',valid:true,problem:null}
 const now = Math.floor(Date.now()/1000)
 const base: State = {
-  reloadNotice:false,background:false,paused:false,startup:false,tray:true,channel:'AppImage',
+  marketHistory:false,reloadNotice:false,background:false,paused:false,startup:false,tray:true,channel:'AppImage',
   watches:[],alerts:{enabled:false,quietStart:null,quietEnd:null,rules:[]},warning:null,
   enabled:true, candidates:[game],target:null,market:'US Normal Alliance',
   observed:null,lastSuccess:null,nextCheck:null,count:null,error:null,
@@ -25,6 +25,7 @@ async function launch(page:Page, overrides:Partial<State>={}){
       calls.push(name)
       switch(name){
         case 'status': break
+        case 'market_history': state.marketHistory=args.enabled; break
         case 'background':
           state.background=args.enabled
           if(!state.background) state.startup=state.paused=false
@@ -79,8 +80,8 @@ test('explicit keyboard setup, manual sync, dashboard and disabled integration',
   await expect(page.locator('tbody')).toContainText('Small Flame Sac')
   await page.getByRole('button',{name:'Back',exact:true}).click()
   await page.getByRole('button',{name:'Settings'}).click()
-  await page.getByRole('switch').press('Space')
-  await expect(page.getByRole('switch')).not.toBeChecked()
+  await page.getByRole('switch',{name:'Market Watch integration'}).press('Space')
+  await expect(page.getByRole('switch',{name:'Market Watch integration'})).not.toBeChecked()
   await page.getByRole('button',{name:'Back',exact:true}).click()
   await expect(page.getByText('Integration off')).toBeVisible()
   await expect(page.getByRole('button',{name:'Sync now'})).toHaveCount(0)
@@ -330,4 +331,15 @@ test('support summary omits game paths, watch names and raw errors', async ({pag
   await page.getByRole('button',{name:'Settings'}).click()
   await page.getByRole('button',{name:'Updates'}).click()
   await expect(page.locator('.support-line')).toHaveText(/^Companion [0-9.]+ · AppImage · Market Watch 0.6.0 · Sync enabled · Background paused · Sync error$/)
+})
+
+test('market-wide history requires opt-in and can be cleared',async({page})=>{
+  await launch(page,{target:game})
+  await page.getByRole('button',{name:'Settings',exact:true}).click()
+  const toggle = page.getByRole('switch',{name:'Market-wide history'})
+  await expect(toggle).not.toBeChecked()
+  await toggle.click()
+  await expect(toggle).toBeChecked()
+  await toggle.click()
+  await expect(toggle).not.toBeChecked()
 })

@@ -314,6 +314,16 @@
           <button disabled={!!busy} onclick={() => navigate('setup')}><FolderOpen />Change folder</button>
           <button class="plain" disabled={!!busy} onclick={() => refresh()}><RefreshCw class={busy === 'Checking' ? 'spin' : ''} />Check again</button>
         </div>
+        <div class="row">
+          <h2>Market-wide history</h2>
+          <button role="switch" aria-label="Market-wide history" aria-checked={data.marketHistory}
+            disabled={!!busy || !usable}
+            onclick={() => run('Saving', async () => { data = await client.marketHistory(!data?.marketHistory) })}>
+            {#if data.marketHistory}<Check />On{:else}Off{/if}
+          </button>
+        </div>
+        <p>Save all item prices on this computer for 7 days hourly and 90 days daily. Uses extra disk space and game memory. Turning off deletes this archive and keeps watchlist history.</p>
+        {#if data.marketHistory}<p>Sync regularly and reload WoW to see charts in Market Watch.</p>{/if}
         <div class="diagnostics">
           <h2>Diagnostics</h2>
           <p>{target.valid ? 'Game folder verified.' : target.problem} {data.legacy ? 'Existing watcher detected.' : 'No existing watcher detected.'}</p>

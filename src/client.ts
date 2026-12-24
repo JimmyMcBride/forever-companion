@@ -9,7 +9,7 @@ export type DashboardData = {
   history:Record<string,{hourly?:[number,number][];daily?:[number,number][]}>
 }
 export type State = {
-  background:boolean; paused:boolean; startup:boolean; tray:boolean; channel:string;
+  marketHistory:boolean; background:boolean; paused:boolean; startup:boolean; tray:boolean; channel:string;
   reloadNotice:boolean; watches:[number,string][]; alerts:Alerts; warning:string|null;
   target:Candidate|null; enabled:boolean; candidates:Candidate[]; market:string;
   observed:number|null; lastDownload?:number|null; lastSuccess:number|null; nextCheck:number|null; count:number|null;
@@ -23,6 +23,7 @@ export const client = {
   sync: () => invoke<State>('sync_now'),
   openDashboard: () => invoke<DashboardData>('open_dashboard'),
   reloadNotice: (enabled:boolean) => invoke<State>('reload_notice',{enabled}),
+  marketHistory: (enabled:boolean) => invoke<State>('market_history',{enabled}),
   background: (enabled:boolean) => invoke<State>('background',{enabled}),
   startup: (enabled:boolean) => invoke<State>('startup',{enabled}),
   pause: (paused:boolean) => invoke<State>('pause',{paused}),

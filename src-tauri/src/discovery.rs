@@ -175,7 +175,11 @@ fn validate(root: &Path, version: &mut Option<String>) -> Result<(), &'static st
     {
         return Err(denied);
     }
-    for export in ["MarketData.lua", "PriceHistoryData.lua"] {
+    for export in [
+        "MarketData.lua",
+        "PriceHistoryData.lua",
+        "MarketHistoryData.lua",
+    ] {
         match dir.join(export).symlink_metadata() {
             Ok(meta) if redirected(&meta) || !meta.is_file() => return Err(linked),
             Ok(meta) if meta.permissions().readonly() => return Err(denied),

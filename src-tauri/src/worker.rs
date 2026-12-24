@@ -12,7 +12,15 @@ pub fn after_sync(
     let reload = alerts::reload(app, &d.store, &target.path, stamp).err();
     let notice = alerts::check(app, &d.store, &target.path, &addon).err();
     let history = history::tick(&addon, &d.dir, now(), stamp).err();
-    let warning = reload.or(notice).or(history);
+    let archive = if d
+        .store
+        .load::<bool>(&format!("market_history:{}", target.path))?
+    {
+        crate::archive::record(&addon, &d.dir, &target.path).err()
+    } else {
+        None
+    };
+    let warning = archive.or(reload).or(notice).or(history);
     d.store.put(&format!("warning:{}", target.path), &warning)?;
     Ok(warning)
 }
