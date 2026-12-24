@@ -274,3 +274,11 @@ main:has(.content.wide) {
   .content.wide button { min-height: 2rem; padding: .4rem .65rem; }
   .content.wide p { font-size: .8rem; line-height: 1.35; }
 }
+
+.update-banner {
+  padding: 1rem;
+  background: #192e30;
+  border: 1px solid var(--green);
+  border-radius: .65rem;
+}
+.update-banner p { margin: .4rem 0 .8rem; }

@@ -20,6 +20,11 @@
   const sections = ['General', 'Background', 'Alerts', 'Updates'] as const
   let section = $state<typeof sections[number]>('General')
   let updateMessage = $state('')
+  let available = $state<string|null>(null)
+  let dismissed = $state('')
+  let checking = $state(false)
+  let installError = $state('')
+  let supported = $derived(data?.channel === 'AppImage' || data?.channel === 'Windows')
   let busy = $state('')
   let failure = $state('')
   let feedback = $state('')
@@ -154,10 +159,47 @@
     }
   }
 
+  function install(automatic = false) {
+    const release = available
+    if (!release) return
+    dismissed = ''
+    installError = ''
+    return run('Installing', async () => {
+      try {
+        await client.installUpdate(release, automatic)
+      } catch (error) {
+        installError = String(error)
+      }
+    })
+  }
+
+  async function checkUpdates(manual = false) {
+    if (!supported || !target || checking || busy === 'Installing') return
+    checking = true
+    if (manual) updateMessage = 'Checking GitHub Releases…'
+    try {
+      available = await client.checkUpdates()
+      updateMessage = available ? '' : 'Companion is up to date.'
+      if (manual) dismissed = ''
+      if (available && data?.autoUpdate && !busy) await install(true)
+    } catch (error) {
+      updateMessage = String(error)
+    } finally {
+      checking = false
+    }
+  }
+
+  async function toggleUpdates() {
+    const enable = !data?.autoUpdate
+    await run('Saving', async () => { data = await client.autoUpdate(enable) })
+    if (enable && data?.autoUpdate && available) await install(true)
+  }
+
   onMount(() => {
-    void refresh(true)
+    void refresh(true).then(() => checkUpdates())
     const timer = setInterval(() => { now = Date.now() / 1000 }, 15000)
     const listeners = Promise.all([
+      listen('check-app-update', () => { void checkUpdates() }),
       listen('companion-refresh', () => trayUpdate(false)),
       listen('companion-dashboard', () => { if (data?.target) navigate('dashboard') }),
       listen('companion-settings', () => trayUpdate(true)),
@@ -194,6 +236,24 @@
   </div>
 
   <section class="wrap content" class:wide={page === 'dashboard'} aria-label={page === 'setup' ? 'Installation' : page === 'settings' ? 'Preferences' : page === 'dashboard' ? 'Dashboard' : 'Sync health'}>
+    {#if available && available !== dismissed && page !== 'dashboard'}
+      <aside class="update-banner" aria-label="App update">
+        <h2>Forever Companion {available} is available</h2>
+        {#if busy === 'Installing'}
+          <p role="status">Downloading and verifying the update. Companion will restart…</p>
+        {:else}
+          <p>Companion will restart after installation. WoW stays open.</p>
+          {#if installError}<p role="alert" class="attention">{installError}</p>{/if}
+          <div class="flex flex-wrap gap-2">
+            <button class="primary" disabled={!!busy} onclick={() => install()}>Update now</button>
+            {#if !data?.autoUpdate}
+              <button disabled={!!busy} onclick={toggleUpdates}>Update and enable auto-updates</button>
+            {/if}
+            <button class="plain" disabled={!!busy} onclick={() => dismissed = available ?? ''}>Later</button>
+          </div>
+        {/if}
+      </aside>
+    {/if}
     {#if !data}
       {#if busy}
         <p role="status" class="flex items-center gap-2"><LoaderCircle class="spin" />Looking for World of Warcraft…</p>
@@ -385,19 +445,28 @@
         {/if}
       {:else}
         <div class="row">
-          <h2>Forever Companion {version}</h2>
+          <h2>Forever Companion {data.appVersion}</h2>
           <span class="channel">{data.channel}</span>
         </div>
-        {#if data.channel === 'AUR'}
-          <p>Use your AUR helper or rebuild the AUR package to update. Companion never installs updates itself.</p>
+        {#if supported}
+          <div class="row">
+            <h2>Automatic app updates</h2>
+            <button role="switch" aria-label="Automatic app updates" aria-checked={data.autoUpdate}
+              disabled={!!busy || checking} onclick={toggleUpdates}>
+              {#if data.autoUpdate}<Check />On{:else}Off{/if}
+            </button>
+          </div>
+          <p>Checks GitHub at launch and every six hours for {data.appVersion.includes('-') ? 'signed previews and stable releases' : 'signed stable releases'}.
+            {data.autoUpdate ? 'Companion installs updates and restarts automatically.' : 'You choose when to install. Turning this on installs any available update and restarts Companion.'}</p>
+        {:else if data.channel === 'AUR'}
+          <p>Use your AUR helper or rebuild the AUR package to update.</p>
         {:else}
-          <p>Check the official releases for a compatible version. Keep the previous package until you’ve verified the update.</p>
+          <p>Use the official release page to update this installation.</p>
         {/if}
         <div class="row">
-          <button disabled={!!busy} onclick={() => run('Updating', async () => {
-            updateMessage = ''
-            updateMessage = await client.checkUpdates()
-          })}><RefreshCw class={busy === 'Updating' ? 'spin' : ''} />Check for updates</button>
+          {#if supported}
+            <button disabled={!!busy || checking} onclick={() => checkUpdates(true)}><RefreshCw class={checking ? 'spin' : ''} />Check for updates</button>
+          {/if}
           {#if data.channel !== 'AUR'}
             <button disabled={!!busy} onclick={() => run('Opening', client.releases)}><ExternalLink />Official releases</button>
           {/if}

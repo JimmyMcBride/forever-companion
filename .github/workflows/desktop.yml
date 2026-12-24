@@ -40,6 +40,9 @@ jobs:
           version=$(node -p 'require("./package.json").version')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            echo "COMPANION_PREVIEW_VERSION=$version-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          fi
       - name: Install native Linux dependencies
         if: runner.os == 'Linux'
         run: |
@@ -189,6 +192,21 @@ jobs:
           name="forever-companion-$VERSION"
           sha256sum "$name-source.tar.gz" "$name-x86_64.tar.gz" "$name-x86_64.AppImage" | diff -u SHA256SUMS -
           sha256sum "$name-x86_64-setup.exe" | diff -u <(tr -d '\r' < SHA256SUMS-Windows) -
+      - name: Load locked release tooling
+        uses: actions/checkout@v4
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: tooling
+      - name: Sign final updater packages
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.COMPANION_UPDATER_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: bash tooling/packaging/sign-updates.sh
       - name: Publish rolling main preview
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         working-directory: candidates
@@ -216,7 +234,7 @@ jobs:
           NOTES
           gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false \
             --title "Forever Companion $VERSION · main build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
-            --notes-file notes.md "$name-x86_64.AppImage" "$name-x86_64-setup.exe" SHA256SUMS-preview
+            --notes-file notes.md "$name-x86_64.AppImage" "$name-x86_64-setup.exe" SHA256SUMS-preview update-*.json
       - name: Stage beta for maintainer review
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         working-directory: candidates
@@ -235,4 +253,4 @@ jobs:
             --title "Forever Companion $VERSION beta" \
             --notes "Review required. Built from $GITHUB_SHA. Confirm signing, notices, tested platforms, known issues and rollback before publication." \
             "$name-source.tar.gz" "$name-x86_64.tar.gz" "$name-x86_64.AppImage" \
-            "$name-x86_64-setup.exe" SHA256SUMS SHA256SUMS-Windows
+            "$name-x86_64-setup.exe" SHA256SUMS SHA256SUMS-Windows update-*.json

@@ -103,8 +103,13 @@ impl Worker {
 pub fn start(app: AppHandle) {
     std::thread::spawn(move || {
         let mut worker = Worker::default();
+        let mut next_update = now() + 6 * 3600;
         loop {
             // Recompute against wall time after sleep. Never catch up missed polls in a burst.
+            if now() >= next_update {
+                next_update = now() + 6 * 3600;
+                let _ = app.emit("check-app-update", ());
+            }
             let app_for_tick = app.clone();
             let result = tauri::async_runtime::block_on(crate::run(app.clone(), move |d| {
                 let changed = worker.tick(d, &app_for_tick);

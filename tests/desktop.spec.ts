@@ -4,7 +4,7 @@ import type {State, Candidate} from '../src/client'
 const game:Candidate={path:'C:\\Games\\World of Warcraft\\_forever_',version:'0.6.0',valid:true,problem:null}
 const now = Math.floor(Date.now()/1000)
 const base: State = {
-  marketHistory:false,reloadNotice:false,background:false,paused:false,startup:false,tray:true,channel:'AppImage',
+  appVersion:"0.4.0-5.1",autoUpdate:false,marketHistory:false,reloadNotice:false,background:false,paused:false,startup:false,tray:true,channel:'AppImage',
   watches:[],alerts:{enabled:false,quietStart:null,quietEnd:null,rules:[]},warning:null,
   enabled:true, candidates:[game],target:null,market:'US Normal Alliance',
   observed:null,lastSuccess:null,nextCheck:null,count:null,error:null,
@@ -36,7 +36,9 @@ async function launch(page:Page, overrides:Partial<State>={}){
           if(state.warning==='denied') throw Error('Notification permission denied')
           state.alerts=args.alerts
           break
-        case 'check_updates': return 'Companion is up to date.'
+        case 'check_updates': return (window as any).available ?? null
+        case 'auto_update': state.autoUpdate=args.enabled; break
+        case 'install_update': (window as any).installed=args; return
         case 'open_releases': break
         case 'browse': return {path:'D:\\Game\\_forever_',valid:true,version:'0.6.0',problem:null}
         case 'confirm_target': state.target={...state.candidates[0],path:args.path,valid:true,version:'0.6.0',problem:null}; break
@@ -138,7 +140,7 @@ test('legacy watcher uses existing files and settings changes can be canceled',a
   await page.getByText('Change folder').click()
   await page.getByText('Cancel').click()
   await expect(page.getByText('Diagnostics')).toBeVisible()
-  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status'])
+  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status','check_updates'])
 })
 
 test('background opt-in, pause, resume and accessibility when no tray is available', async ({page})=>{
@@ -241,7 +243,7 @@ test('manual update check and official release handoff',async({page})=>{
   await page.getByRole('button',{name:'Check for updates'}).click()
   await expect(page.getByText('Companion is up to date.')).toBeVisible()
   await page.getByRole('button',{name:'Official releases'}).click()
-  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status','check_updates','open_releases'])
+  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status','check_updates','check_updates','open_releases'])
 })
 
 test('changing installations preserves opted-in background mode', async ({page})=>{
@@ -253,7 +255,7 @@ test('changing installations preserves opted-in background mode', async ({page})
   await page.getByRole('button',{name:'Browse'}).click()
   await page.getByRole('button',{name:'Confirm installation'}).click()
   await expect(page.getByRole('button',{name:'Pause'})).toBeVisible()
-  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status','browse','confirm_target'])
+  expect(await page.evaluate(()=>(window as any).calls)).toEqual(['status','check_updates','browse','confirm_target'])
 })
 
 test('offline, stale market with empty Lua series and no watches',async({page})=>{
@@ -342,4 +344,38 @@ test('market-wide history requires opt-in and can be cleared',async({page})=>{
   await expect(toggle).toBeChecked()
   await toggle.click()
   await expect(toggle).not.toBeChecked()
+})
+
+test('preview prompt allows deferral, then manual installation',async({page})=>{
+  await page.addInitScript(()=>{ (window as any).available='0.4.0-6.1' })
+  await launch(page,{target:game})
+  await page.getByRole('button',{name:'Later'}).click()
+  expect(await page.evaluate(()=>(window as any).installed)).toBeUndefined()
+  await page.getByRole('button',{name:'Settings'}).click()
+  await page.getByRole('button',{name:'Updates'}).click()
+  await expect(page.getByRole('switch',{name:'Automatic app updates'})).not.toBeChecked()
+  await page.getByRole('button',{name:'Check for updates'}).click()
+  await page.getByRole('button',{name:'Update now'}).click()
+  expect(await page.evaluate(()=>(window as any).installed)).toEqual({version:'0.4.0-6.1',automatic:false})
+})
+
+test('app auto-update opt-in installs now, and can be disabled independently',async({page})=>{
+  await page.addInitScript(()=>{ (window as any).available='0.4.0' })
+  await launch(page,{target:game,background:false})
+  await page.getByRole('button',{name:'Update and enable auto-updates'}).click()
+  await expect.poll(()=>page.evaluate(()=>(window as any).installed)).toEqual({version:'0.4.0',automatic:true})
+  await page.getByRole('button',{name:'Settings'}).click()
+  await page.getByRole('button',{name:'Updates'}).click()
+  const toggle=page.getByRole('switch',{name:'Automatic app updates'})
+  await expect(toggle).toBeChecked()
+  await toggle.click()
+  await expect(toggle).not.toBeChecked()
+  expect(await page.evaluate(()=>(window as any).state.background)).toBe(false)
+})
+
+test('automatic install runs on a scheduled check without market sync',async({page})=>{
+  await launch(page,{target:game,autoUpdate:true,paused:true})
+  await expect(page.getByRole('button',{name:'Settings'})).toBeVisible()
+  await page.evaluate(()=>{ (window as any).available='0.5.0'; (window as any).listeners['check-app-update']({}) })
+  await expect.poll(()=>page.evaluate(()=>(window as any).installed)).toEqual({version:'0.5.0',automatic:true})
 })

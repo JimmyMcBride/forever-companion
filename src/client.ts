@@ -9,7 +9,7 @@ export type DashboardData = {
   history:Record<string,{hourly?:[number,number][];daily?:[number,number][]}>
 }
 export type State = {
-  marketHistory:boolean; background:boolean; paused:boolean; startup:boolean; tray:boolean; channel:string;
+  appVersion:string; autoUpdate:boolean; marketHistory:boolean; background:boolean; paused:boolean; startup:boolean; tray:boolean; channel:string;
   reloadNotice:boolean; watches:[number,string][]; alerts:Alerts; warning:string|null;
   target:Candidate|null; enabled:boolean; candidates:Candidate[]; market:string;
   observed:number|null; lastDownload?:number|null; lastSuccess:number|null; nextCheck:number|null; count:number|null;
@@ -28,7 +28,9 @@ export const client = {
   startup: (enabled:boolean) => invoke<State>('startup',{enabled}),
   pause: (paused:boolean) => invoke<State>('pause',{paused}),
   alerts: (alerts:Alerts) => invoke<State>('save_alerts',{alerts}),
-  checkUpdates: () => invoke<string>('check_updates'),
+  checkUpdates: () => invoke<string|null>('check_updates'),
+  autoUpdate: (enabled:boolean) => invoke<State>('auto_update',{enabled}),
+  installUpdate: (version:string, automatic:boolean) => invoke<void>('install_update',{version,automatic}),
   releases: () => invoke<void>('open_releases'),
   quit: () => invoke<void>('quit')
 }

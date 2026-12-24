@@ -98,6 +98,7 @@ cargo fallible-streaming-iterator 0.1.9 | MIT/Apache-2.0 | https://crates.io/cra
 cargo fastrand 2.5.0 | Apache-2.0 OR MIT | https://crates.io/crates/fastrand/2.5.0
 cargo fdeflate 0.3.7 | MIT OR Apache-2.0 | https://crates.io/crates/fdeflate/0.3.7
 cargo field-offset 0.3.6 | MIT OR Apache-2.0 | https://crates.io/crates/field-offset/0.3.6
+cargo filetime 0.2.30 | MIT/Apache-2.0 | https://crates.io/crates/filetime/0.2.30
 cargo find-msvc-tools 0.1.18 | MIT OR Apache-2.0 | https://crates.io/crates/find-msvc-tools/0.1.18
 cargo flate2 1.1.11 | MIT OR Apache-2.0 | https://crates.io/crates/flate2/1.1.11
 cargo fnv 1.0.7 | Apache-2.0 / MIT | https://crates.io/crates/fnv/1.0.7
@@ -196,6 +197,7 @@ cargo markup5ever 0.38.0 | MIT OR Apache-2.0 | https://crates.io/crates/markup5e
 cargo memchr 2.8.4 | Unlicense OR MIT | https://crates.io/crates/memchr/2.8.4
 cargo memoffset 0.9.1 | MIT | https://crates.io/crates/memoffset/0.9.1
 cargo mime 0.3.18 | MIT OR Apache-2.0 | https://crates.io/crates/mime/0.3.18
+cargo minisign-verify 0.2.5 | MIT | https://crates.io/crates/minisign-verify/0.2.5
 cargo miniz_oxide 0.8.9 | MIT OR Zlib OR Apache-2.0 | https://crates.io/crates/miniz_oxide/0.8.9
 cargo miniz_oxide 0.9.1 | MIT OR Zlib OR Apache-2.0 | https://crates.io/crates/miniz_oxide/0.9.1
 cargo mio 1.2.6 | MIT | https://crates.io/crates/mio/1.2.6
@@ -206,6 +208,7 @@ cargo num-conv 0.2.2 | MIT OR Apache-2.0 | https://crates.io/crates/num-conv/0.2
 cargo num-traits 0.2.19 | MIT OR Apache-2.0 | https://crates.io/crates/num-traits/0.2.19
 cargo once_cell 1.21.4 | MIT OR Apache-2.0 | https://crates.io/crates/once_cell/1.21.4
 cargo open 5.4.5 | MIT | https://crates.io/crates/open/5.4.5
+cargo openssl-probe 0.2.2 | MIT OR Apache-2.0 | https://crates.io/crates/openssl-probe/0.2.2
 cargo option-ext 0.2.0 | MPL-2.0 | https://crates.io/crates/option-ext/0.2.0
 cargo ordered-stream 0.2.0 | MIT OR Apache-2.0 | https://crates.io/crates/ordered-stream/0.2.0
 cargo pango 0.18.3 | MIT | https://crates.io/crates/pango/0.18.3
@@ -254,6 +257,7 @@ cargo regex 1.13.2 | MIT OR Apache-2.0 | https://crates.io/crates/regex/1.13.2
 cargo regex-automata 0.4.19 | MIT OR Apache-2.0 | https://crates.io/crates/regex-automata/0.4.19
 cargo regex-syntax 0.8.12 | MIT OR Apache-2.0 | https://crates.io/crates/regex-syntax/0.8.12
 cargo reqwest 0.12.28 | MIT OR Apache-2.0 | https://crates.io/crates/reqwest/0.12.28
+cargo reqwest 0.13.5 | MIT OR Apache-2.0 | https://crates.io/crates/reqwest/0.13.5
 cargo rfd 0.16.1 | MIT | https://crates.io/crates/rfd/0.16.1
 cargo ring 0.17.14 | Apache-2.0 AND ISC | https://crates.io/crates/ring/0.17.14
 cargo rusqlite 0.37.0 | MIT | https://crates.io/crates/rusqlite/0.37.0
@@ -261,7 +265,9 @@ cargo rustc-hash 2.1.5 | Apache-2.0 OR MIT | https://crates.io/crates/rustc-hash
 cargo rustc_version 0.4.1 | MIT OR Apache-2.0 | https://crates.io/crates/rustc_version/0.4.1
 cargo rustix 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | https://crates.io/crates/rustix/1.1.6
 cargo rustls 0.23.49 | Apache-2.0 OR ISC OR MIT | https://crates.io/crates/rustls/0.23.49
+cargo rustls-native-certs 0.8.5 | Apache-2.0 OR ISC OR MIT | https://crates.io/crates/rustls-native-certs/0.8.5
 cargo rustls-pki-types 1.16.0 | MIT OR Apache-2.0 | https://crates.io/crates/rustls-pki-types/1.16.0
+cargo rustls-platform-verifier 0.7.1 | MIT OR Apache-2.0 | https://crates.io/crates/rustls-platform-verifier/0.7.1
 cargo rustls-webpki 0.103.17 | ISC | https://crates.io/crates/rustls-webpki/0.103.17
 cargo ryu 1.0.23 | Apache-2.0 OR BSL-1.0 | https://crates.io/crates/ryu/1.0.23
 cargo same-file 1.0.6 | Unlicense/MIT | https://crates.io/crates/same-file/1.0.6
@@ -310,6 +316,7 @@ cargo sync_wrapper 1.0.3 | Apache-2.0 | https://crates.io/crates/sync_wrapper/1.
 cargo synstructure 0.14.0 | MIT | https://crates.io/crates/synstructure/0.14.0
 cargo system-deps 6.2.2 | MIT OR Apache-2.0 | https://crates.io/crates/system-deps/6.2.2
 cargo tao 0.35.3 | Apache-2.0 | https://crates.io/crates/tao/0.35.3
+cargo tar 0.4.47 | MIT OR Apache-2.0 | https://crates.io/crates/tar/0.4.47
 cargo target-lexicon 0.12.16 | Apache-2.0 WITH LLVM-exception | https://crates.io/crates/target-lexicon/0.12.16
 cargo tauri 2.11.6 | Apache-2.0 OR MIT | https://crates.io/crates/tauri/2.11.6
 cargo tauri-build 2.6.3 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-build/2.6.3
@@ -322,6 +329,7 @@ cargo tauri-plugin-fs 2.5.2 | Apache-2.0 OR MIT | https://crates.io/crates/tauri
 cargo tauri-plugin-notification 2.4.0 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-plugin-notification/2.4.0
 cargo tauri-plugin-opener 2.5.5 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-plugin-opener/2.5.5
 cargo tauri-plugin-single-instance 2.4.5 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-plugin-single-instance/2.4.5
+cargo tauri-plugin-updater 2.12.0 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-plugin-updater/2.12.0
 cargo tauri-runtime 2.11.3 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-runtime/2.11.3
 cargo tauri-runtime-wry 2.11.4 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-runtime-wry/2.11.4
 cargo tauri-utils 2.9.3 | Apache-2.0 OR MIT | https://crates.io/crates/tauri-utils/2.9.3
@@ -340,6 +348,7 @@ cargo tinystr 0.8.5 | Unicode-3.0 | https://crates.io/crates/tinystr/0.8.5
 cargo tinyvec 1.13.3 | Zlib OR Apache-2.0 OR MIT | https://crates.io/crates/tinyvec/1.13.3
 cargo tokio 1.54.2 | MIT | https://crates.io/crates/tokio/1.54.2
 cargo tokio-rustls 0.26.6 | MIT OR Apache-2.0 | https://crates.io/crates/tokio-rustls/0.26.6
+cargo tokio-util 0.7.20 | MIT | https://crates.io/crates/tokio-util/0.7.20
 cargo toml 0.8.2 | MIT OR Apache-2.0 | https://crates.io/crates/toml/0.8.2
 cargo toml 0.9.12+spec-1.1.0 | MIT OR Apache-2.0 | https://crates.io/crates/toml/0.9.12+spec-1.1.0
 cargo toml 1.2.3+spec-1.1.0 | MIT OR Apache-2.0 | https://crates.io/crates/toml/1.2.3+spec-1.1.0
@@ -402,7 +411,10 @@ cargo windows-link 0.1.3 | MIT OR Apache-2.0 | https://crates.io/crates/windows-
 cargo windows-link 0.101.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-link/0.101.0
 cargo windows-link 0.2.1 | MIT OR Apache-2.0 | https://crates.io/crates/windows-link/0.2.1
 cargo windows-numerics 0.2.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-numerics/0.2.0
+cargo windows-registry 0.101.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-registry/0.101.0
+cargo windows-result 0.101.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-result/0.101.0
 cargo windows-result 0.3.4 | MIT OR Apache-2.0 | https://crates.io/crates/windows-result/0.3.4
+cargo windows-strings 0.101.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-strings/0.101.0
 cargo windows-strings 0.4.2 | MIT OR Apache-2.0 | https://crates.io/crates/windows-strings/0.4.2
 cargo windows-sys 0.101.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-sys/0.101.0
 cargo windows-sys 0.59.0 | MIT OR Apache-2.0 | https://crates.io/crates/windows-sys/0.59.0
@@ -423,6 +435,7 @@ cargo writeable 0.6.4 | Unicode-3.0 | https://crates.io/crates/writeable/0.6.4
 cargo wry 0.55.1 | Apache-2.0 OR MIT | https://crates.io/crates/wry/0.55.1
 cargo x11 2.21.0 | MIT | https://crates.io/crates/x11/2.21.0
 cargo x11-dl 2.21.0 | MIT | https://crates.io/crates/x11-dl/2.21.0
+cargo xattr 1.7.0 | MIT OR Apache-2.0 | https://crates.io/crates/xattr/1.7.0
 cargo yoke 0.8.4 | Unicode-3.0 | https://crates.io/crates/yoke/0.8.4
 cargo yoke-derive 0.8.4 | Unicode-3.0 | https://crates.io/crates/yoke-derive/0.8.4
 cargo zbus 5.19.0 | MIT | https://crates.io/crates/zbus/5.19.0
@@ -436,6 +449,7 @@ cargo zeroize 1.9.2 | Apache-2.0 OR MIT | https://crates.io/crates/zeroize/1.9.2
 cargo zerotrie 0.2.5 | Unicode-3.0 | https://crates.io/crates/zerotrie/0.2.5
 cargo zerovec 0.11.9 | Unicode-3.0 | https://crates.io/crates/zerovec/0.11.9
 cargo zerovec-derive 0.11.7 | Unicode-3.0 | https://crates.io/crates/zerovec-derive/0.11.7
+cargo zip 4.6.1 | MIT | https://crates.io/crates/zip/4.6.1
 cargo zlib-rs 0.6.10 | Zlib | https://crates.io/crates/zlib-rs/0.6.10
 cargo zmij 1.0.23 | MIT | https://crates.io/crates/zmij/1.0.23
 cargo zvariant 5.15.1 | MIT | https://crates.io/crates/zvariant/5.15.1
@@ -1188,7 +1202,7 @@ SOFTWARE.
 
 ---
 
-cargo async-channel 2.5.0, cargo async-executor 1.14.1, cargo async-io 2.6.0, cargo async-lock 3.5.0, cargo async-process 2.6.0, cargo async-recursion 1.2.0, cargo async-signal 0.2.15, cargo async-task 4.8.0, cargo atomic-waker 1.1.2, cargo autocfg 1.5.2, cargo base64 0.22.1, cargo base64 0.23.1, cargo bitflags 1.3.2, cargo bitflags 2.13.2, cargo blocking 1.7.0, cargo bs58 0.5.1, cargo camino 1.2.6, cargo cc 1.14.0, cargo cfg-if 1.0.5, cargo concurrent-queue 2.5.0, cargo crossbeam-channel 0.5.17, cargo crossbeam-utils 0.8.23, cargo displaydoc 0.2.7, cargo equivalent 1.0.3, cargo errno 0.3.15, cargo event-listener 5.4.2, cargo event-listener-strategy 0.5.4, cargo fastrand 2.5.0, cargo find-msvc-tools 0.1.18, cargo flate2 1.1.11, cargo fnv 1.0.7, cargo form_urlencoded 1.2.3, cargo futures-lite 2.7.0, cargo glob 0.3.4, cargo hashbrown 0.12.3, cargo hashbrown 0.15.5, cargo hashbrown 0.17.2, cargo heck 0.4.1, cargo heck 0.5.0, cargo html5ever 0.38.0, cargo httparse 1.10.1, cargo hyper-rustls 0.27.11, cargo idna 1.1.0, cargo idna_adapter 1.2.2, cargo indexmap 1.9.3, cargo indexmap 2.15.0, cargo keyboard-types 0.7.0, cargo libappindicator 0.9.0, cargo linux-raw-sys 0.12.1, cargo lock_api 0.4.14, cargo log 0.4.35, cargo markup5ever 0.38.0, cargo mime 0.3.18, cargo muda 0.19.3, cargo num-traits 0.2.19, cargo once_cell 1.21.4, cargo ordered-stream 0.2.0, cargo parking 2.2.1, cargo parking_lot 0.12.5, cargo parking_lot_core 0.9.12, cargo percent-encoding 2.3.2, cargo piper 0.2.5, cargo pkg-config 0.3.34, cargo png 0.17.16, cargo png 0.18.1, cargo polling 3.12.0, cargo regex 1.13.2, cargo regex-automata 0.4.19, cargo regex-syntax 0.8.12, cargo rustc_version 0.4.1, cargo rustix 1.1.6, cargo rustls 0.23.49, cargo scopeguard 1.2.0, cargo serde_with 3.25.0, cargo serde_with_macros 3.25.0, cargo servo_arc 0.4.3, cargo signal-hook-registry 1.4.9, cargo smallvec 1.16.6, cargo socket2 0.6.7, cargo stable_deref_trait 1.2.1, cargo string_cache 0.9.0, cargo string_cache_codegen 0.6.1, cargo syn 1.0.109, cargo system-deps 6.2.2, cargo tempfile 3.27.0, cargo tendril 0.5.1, cargo toml_datetime 0.6.3, cargo tray-icon 0.24.2, cargo unicode-segmentation 1.14.0, cargo url 2.5.9, cargo uuid 1.26.1, cargo vcpkg 0.2.15, cargo version_check 0.9.5, cargo web_atoms 0.2.6, cargo window-vibrancy 0.6.0, cargo wry 0.55.1
+cargo async-channel 2.5.0, cargo async-executor 1.14.1, cargo async-io 2.6.0, cargo async-lock 3.5.0, cargo async-process 2.6.0, cargo async-recursion 1.2.0, cargo async-signal 0.2.15, cargo async-task 4.8.0, cargo atomic-waker 1.1.2, cargo autocfg 1.5.2, cargo base64 0.22.1, cargo base64 0.23.1, cargo bitflags 1.3.2, cargo bitflags 2.13.2, cargo blocking 1.7.0, cargo bs58 0.5.1, cargo camino 1.2.6, cargo cc 1.14.0, cargo cfg-if 1.0.5, cargo concurrent-queue 2.5.0, cargo crossbeam-channel 0.5.17, cargo crossbeam-utils 0.8.23, cargo displaydoc 0.2.7, cargo equivalent 1.0.3, cargo errno 0.3.15, cargo event-listener 5.4.2, cargo event-listener-strategy 0.5.4, cargo fastrand 2.5.0, cargo filetime 0.2.30, cargo find-msvc-tools 0.1.18, cargo flate2 1.1.11, cargo fnv 1.0.7, cargo form_urlencoded 1.2.3, cargo futures-lite 2.7.0, cargo glob 0.3.4, cargo hashbrown 0.12.3, cargo hashbrown 0.15.5, cargo hashbrown 0.17.2, cargo heck 0.4.1, cargo heck 0.5.0, cargo html5ever 0.38.0, cargo httparse 1.10.1, cargo hyper-rustls 0.27.11, cargo idna 1.1.0, cargo idna_adapter 1.2.2, cargo indexmap 1.9.3, cargo indexmap 2.15.0, cargo keyboard-types 0.7.0, cargo libappindicator 0.9.0, cargo linux-raw-sys 0.12.1, cargo lock_api 0.4.14, cargo log 0.4.35, cargo markup5ever 0.38.0, cargo mime 0.3.18, cargo muda 0.19.3, cargo num-traits 0.2.19, cargo once_cell 1.21.4, cargo openssl-probe 0.2.2, cargo ordered-stream 0.2.0, cargo parking 2.2.1, cargo parking_lot 0.12.5, cargo parking_lot_core 0.9.12, cargo percent-encoding 2.3.2, cargo piper 0.2.5, cargo pkg-config 0.3.34, cargo png 0.17.16, cargo png 0.18.1, cargo polling 3.12.0, cargo regex 1.13.2, cargo regex-automata 0.4.19, cargo regex-syntax 0.8.12, cargo rustc_version 0.4.1, cargo rustix 1.1.6, cargo rustls 0.23.49, cargo rustls-native-certs 0.8.5, cargo scopeguard 1.2.0, cargo serde_with 3.25.0, cargo serde_with_macros 3.25.0, cargo servo_arc 0.4.3, cargo signal-hook-registry 1.4.9, cargo smallvec 1.16.6, cargo socket2 0.6.7, cargo stable_deref_trait 1.2.1, cargo string_cache 0.9.0, cargo string_cache_codegen 0.6.1, cargo syn 1.0.109, cargo system-deps 6.2.2, cargo tar 0.4.47, cargo tempfile 3.27.0, cargo tendril 0.5.1, cargo toml_datetime 0.6.3, cargo tray-icon 0.24.2, cargo unicode-segmentation 1.14.0, cargo url 2.5.9, cargo uuid 1.26.1, cargo vcpkg 0.2.15, cargo version_check 0.9.5, cargo web_atoms 0.2.6, cargo window-vibrancy 0.6.0, cargo wry 0.55.1, cargo xattr 1.7.0
 Apache License
                         Version 2.0, January 2004
                      http://www.apache.org/licenses/
@@ -2346,7 +2360,7 @@ DEALINGS IN THE SOFTWARE.
 
 ---
 
-cargo cc 1.14.0, cargo cfg-if 1.0.5, cargo find-msvc-tools 0.1.18, cargo pkg-config 0.3.34, cargo socket2 0.6.7, cargo toml_datetime 0.6.3
+cargo cc 1.14.0, cargo cfg-if 1.0.5, cargo filetime 0.2.30, cargo find-msvc-tools 0.1.18, cargo openssl-probe 0.2.2, cargo pkg-config 0.3.34, cargo socket2 0.6.7, cargo toml_datetime 0.6.3
 Copyright (c) 2014 Alex Crichton
 
 Permission is hereby granted, free of charge, to any
@@ -6022,7 +6036,7 @@ DEALINGS IN THE SOFTWARE.
 
 ---
 
-cargo fdeflate 0.3.7, cargo field-offset 0.3.6, cargo miniz_oxide 0.8.9, cargo miniz_oxide 0.9.1, cargo num-conv 0.2.2, cargo pin-project-lite 0.2.19, cargo raw-window-handle 0.6.2, cargo sync_wrapper 1.0.3, cargo tauri 2.11.6, cargo tauri-build 2.6.3, cargo tauri-codegen 2.6.3, cargo tauri-macros 2.6.3, cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-plugin-single-instance 2.4.5, cargo tauri-runtime 2.11.3, cargo tauri-runtime-wry 2.11.4, cargo tauri-utils 2.9.3, cargo tauri-winrt-notification 0.7.3, cargo time 0.3.55, cargo time-core 0.1.9, cargo time-macros 0.2.32, npm @tauri-apps/api 2.11.1
+cargo fdeflate 0.3.7, cargo field-offset 0.3.6, cargo miniz_oxide 0.8.9, cargo miniz_oxide 0.9.1, cargo num-conv 0.2.2, cargo pin-project-lite 0.2.19, cargo raw-window-handle 0.6.2, cargo sync_wrapper 1.0.3, cargo tauri 2.11.6, cargo tauri-build 2.6.3, cargo tauri-codegen 2.6.3, cargo tauri-macros 2.6.3, cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-plugin-single-instance 2.4.5, cargo tauri-plugin-updater 2.12.0, cargo tauri-runtime 2.11.3, cargo tauri-runtime-wry 2.11.4, cargo tauri-utils 2.9.3, cargo tauri-winrt-notification 0.7.3, cargo time 0.3.55, cargo time-core 0.1.9, cargo time-macros 0.2.32, npm @tauri-apps/api 2.11.1
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -7343,7 +7357,7 @@ THE SOFTWARE.
 
 ---
 
-cargo hyper-rustls 0.27.11, cargo rustls 0.23.49
+cargo hyper-rustls 0.27.11, cargo rustls 0.23.49, cargo rustls-native-certs 0.8.5
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
 
 Permission is hereby granted, free of charge, to any
@@ -7372,7 +7386,7 @@ DEALINGS IN THE SOFTWARE.
 
 ---
 
-cargo hyper-rustls 0.27.11, cargo rustls 0.23.49
+cargo hyper-rustls 0.27.11, cargo rustls 0.23.49, cargo rustls-native-certs 0.8.5
 ISC License (ISC)
 Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
 
@@ -8807,7 +8821,7 @@ the following restrictions:
 
 ---
 
-cargo lru-slab 0.1.3, cargo quinn 0.11.12, cargo quinn-proto 0.11.19, cargo quinn-udp 0.5.16, cargo serialize-to-javascript 0.1.2, cargo serialize-to-javascript-impl 0.1.2, cargo siphasher 1.0.5, cargo tinyvec 1.13.3, cargo utf8_iter 1.1.0, cargo utf_types 1.0.0, cargo zeroize 1.9.2
+cargo lru-slab 0.1.3, cargo quinn 0.11.12, cargo quinn-proto 0.11.19, cargo quinn-udp 0.5.16, cargo rustls-platform-verifier 0.7.1, cargo serialize-to-javascript 0.1.2, cargo serialize-to-javascript-impl 0.1.2, cargo siphasher 1.0.5, cargo tinyvec 1.13.3, cargo utf8_iter 1.1.0, cargo utf_types 1.0.0, cargo zeroize 1.9.2
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -9055,6 +9069,69 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+---
+
+cargo minisign-verify 0.2.5
+Copyright (c) 2019-2025 Frank Denis
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+--
+
+Code in the src/crypto folder is derived from the rust-crypto project:
+https://github.com/DaGenix/rust-crypto
+
+Original ISC license follows:
+
+Copyright (c) 2006-2009 Graydon Hoare
+Copyright (c) 2009-2013 Mozilla Foundation
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 
 ---
 
@@ -11032,6 +11109,29 @@ SOFTWARE.
 ---
 
 cargo reqwest 0.12.28
+Copyright (c) 2016-2025 Sean McArthur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+---
+
+cargo reqwest 0.12.28, cargo reqwest 0.13.5
 Apache License
                         Version 2.0, January 2004
                      http://www.apache.org/licenses/
@@ -11236,8 +11336,8 @@ limitations under the License.
 
 ---
 
-cargo reqwest 0.12.28
-Copyright (c) 2016-2025 Sean McArthur
+cargo reqwest 0.13.5
+Copyright (c) 2016-2026 Sean McArthur
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -11589,6 +11689,19 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ---
 
+cargo rustls-native-certs 0.8.5
+Rustls is distributed under the following three licenses:
+
+- Apache License version 2.0.
+- MIT license.
+- ISC license.
+
+These are included as LICENSE-APACHE, LICENSE-MIT and LICENSE-ISC
+respectively.  You may use this software under the terms of any
+of these licenses, at your option.
+
+---
+
 cargo rustls-pki-types 1.16.0
 Apache License
                         Version 2.0, January 2004
@@ -11820,6 +11933,31 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+---
+
+cargo rustls-platform-verifier 0.7.1
+MIT License
+
+Copyright (c) 2022 1Password
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ---
 
@@ -12838,7 +12976,36 @@ Creator: Person: Daniel Thompson-Yvetot
 
 ---
 
-cargo tauri 2.11.6, cargo tauri-build 2.6.3, cargo tauri-codegen 2.6.3, cargo tauri-macros 2.6.3, cargo tauri-plugin 2.6.3, cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-runtime 2.11.3, cargo tauri-runtime-wry 2.11.4, cargo tauri-utils 2.9.3, cargo tauri-winrt-notification 0.7.3, npm @tauri-apps/api 2.11.1
+cargo tar 0.4.47
+Copyright (c) The tar-rs Project Contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+---
+
+cargo tauri 2.11.6, cargo tauri-build 2.6.3, cargo tauri-codegen 2.6.3, cargo tauri-macros 2.6.3, cargo tauri-plugin 2.6.3, cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-plugin-updater 2.12.0, cargo tauri-runtime 2.11.3, cargo tauri-runtime-wry 2.11.4, cargo tauri-utils 2.9.3, cargo tauri-winrt-notification 0.7.3, npm @tauri-apps/api 2.11.1
 MIT License
 
 Copyright (c) 2017 - Present Tauri Apps Contributors
@@ -12863,7 +13030,7 @@ SOFTWARE.
 
 ---
 
-cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-plugin-single-instance 2.4.5
+cargo tauri-plugin-autostart 2.5.1, cargo tauri-plugin-dialog 2.7.3, cargo tauri-plugin-fs 2.5.2, cargo tauri-plugin-notification 2.4.0, cargo tauri-plugin-opener 2.5.5, cargo tauri-plugin-single-instance 2.4.5, cargo tauri-plugin-updater 2.12.0
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
 PackageName: tauri
@@ -12967,7 +13134,7 @@ Creator: Person: Daniel Thompson-Yvetot
 
 ---
 
-cargo tempfile 3.27.0
+cargo tempfile 3.27.0, cargo xattr 1.7.0
 Copyright (c) 2015 Steven Allen
 
 Permission is hereby granted, free of charge, to any
@@ -13063,7 +13230,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 
 ---
 
-cargo tokio 1.54.2
+cargo tokio 1.54.2, cargo tokio-util 0.7.20
 MIT License
 
 Copyright (c) Tokio Contributors
@@ -14165,7 +14332,7 @@ Creator: Person: Daniel Thompson-Yvetot
 
 ---
 
-cargo windows 0.61.3, cargo windows-collections 0.2.0, cargo windows-core 0.61.2, cargo windows-future 0.2.1, cargo windows-implement 0.60.2, cargo windows-interface 0.59.3, cargo windows-link 0.1.3, cargo windows-link 0.101.0, cargo windows-link 0.2.1, cargo windows-numerics 0.2.0, cargo windows-result 0.3.4, cargo windows-strings 0.4.2, cargo windows-sys 0.101.0, cargo windows-sys 0.59.0, cargo windows-sys 0.60.2, cargo windows-sys 0.61.2, cargo windows-targets 0.52.6, cargo windows-targets 0.53.5, cargo windows-threading 0.1.0, cargo windows-version 0.1.7, cargo windows_x86_64_msvc 0.52.6, cargo windows_x86_64_msvc 0.53.1
+cargo windows 0.61.3, cargo windows-collections 0.2.0, cargo windows-core 0.61.2, cargo windows-future 0.2.1, cargo windows-implement 0.60.2, cargo windows-interface 0.59.3, cargo windows-link 0.1.3, cargo windows-link 0.101.0, cargo windows-link 0.2.1, cargo windows-numerics 0.2.0, cargo windows-registry 0.101.0, cargo windows-result 0.101.0, cargo windows-result 0.3.4, cargo windows-strings 0.101.0, cargo windows-strings 0.4.2, cargo windows-sys 0.101.0, cargo windows-sys 0.59.0, cargo windows-sys 0.60.2, cargo windows-sys 0.61.2, cargo windows-targets 0.52.6, cargo windows-targets 0.53.5, cargo windows-threading 0.1.0, cargo windows-version 0.1.7, cargo windows_x86_64_msvc 0.52.6, cargo windows_x86_64_msvc 0.53.1
 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -14370,7 +14537,7 @@ Apache License
 
 ---
 
-cargo windows 0.61.3, cargo windows-collections 0.2.0, cargo windows-core 0.61.2, cargo windows-future 0.2.1, cargo windows-implement 0.60.2, cargo windows-interface 0.59.3, cargo windows-link 0.1.3, cargo windows-link 0.101.0, cargo windows-link 0.2.1, cargo windows-numerics 0.2.0, cargo windows-result 0.3.4, cargo windows-strings 0.4.2, cargo windows-sys 0.101.0, cargo windows-sys 0.59.0, cargo windows-sys 0.60.2, cargo windows-sys 0.61.2, cargo windows-targets 0.52.6, cargo windows-targets 0.53.5, cargo windows-threading 0.1.0, cargo windows-version 0.1.7, cargo windows_x86_64_msvc 0.52.6, cargo windows_x86_64_msvc 0.53.1, npm @types/estree 1.0.11
+cargo windows 0.61.3, cargo windows-collections 0.2.0, cargo windows-core 0.61.2, cargo windows-future 0.2.1, cargo windows-implement 0.60.2, cargo windows-interface 0.59.3, cargo windows-link 0.1.3, cargo windows-link 0.101.0, cargo windows-link 0.2.1, cargo windows-numerics 0.2.0, cargo windows-registry 0.101.0, cargo windows-result 0.101.0, cargo windows-result 0.3.4, cargo windows-strings 0.101.0, cargo windows-strings 0.4.2, cargo windows-sys 0.101.0, cargo windows-sys 0.59.0, cargo windows-sys 0.60.2, cargo windows-sys 0.61.2, cargo windows-targets 0.52.6, cargo windows-targets 0.53.5, cargo windows-threading 0.1.0, cargo windows-version 0.1.7, cargo windows_x86_64_msvc 0.52.6, cargo windows_x86_64_msvc 0.53.1, npm @types/estree 1.0.11
 MIT License
 
     Copyright (c) Microsoft Corporation.
@@ -14835,6 +15002,34 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+---
+
+cargo zip 4.6.1
+The MIT License (MIT)
+
+Copyright (c) 2014 Mathijs van de Nes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Some files in the "tests/data" subdirectory of this repository are under other
+licences; see files named LICENSE.*.txt for details.
 
 ---
 

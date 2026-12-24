@@ -41,6 +41,8 @@ struct State {
     startup: bool,
     tray: bool,
     channel: String,
+    app_version: String,
+    auto_update: bool,
     watches: Vec<(u32, String)>,
     reload_notice: bool,
     alerts: alerts::Alerts,
@@ -132,6 +134,8 @@ impl Desktop {
             startup: false,
             tray: false,
             channel: updates::channel(),
+            app_version: updates::VERSION.into(),
+            auto_update: self.store.load("auto_update")?,
             watches: vec![],
             reload_notice: false,
             alerts: alerts::Alerts::default(),
@@ -362,10 +366,17 @@ async fn sync_now(app: AppHandle) -> Result<State> {
     .await
 }
 #[tauri::command]
-async fn check_updates() -> Result<String> {
-    tauri::async_runtime::spawn_blocking(updates::check)
-        .await
-        .map_err(|e| e.to_string())?
+async fn auto_update(app: AppHandle, enabled: bool) -> Result<State> {
+    change(app, move |d, _| {
+        if !matches!(updates::channel().as_str(), "AppImage" | "Windows")
+            || d.store.selection()?.is_none()
+        {
+            return Err("Complete setup with a supported package first.".into());
+        }
+        d.store.put("auto_update", &enabled)?;
+        d.status()
+    })
+    .await
 }
 #[tauri::command]
 fn open_releases(app: AppHandle) -> Result<()> {
@@ -435,6 +446,7 @@ fn main() {
                 .arg("--background")
                 .build(),
         )
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_notification::init())
         .on_window_event(tray::close)
         .plugin(tauri_plugin_dialog::init())
@@ -480,7 +492,9 @@ fn main() {
             pause,
             startup,
             save_alerts,
-            check_updates,
+            updates::check_updates,
+            updates::install_update,
+            auto_update,
             open_releases,
             quit
         ])

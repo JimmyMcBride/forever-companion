@@ -1,6 +1,6 @@
 # Forever Companion
 
-**0.3.0 beta candidate · Awaiting release verification**
+**0.4.0 beta candidate · Awaiting release verification**
 
 [Installation, help and recovery](docs/support.md) · [Beta checklist and listing](docs/beta.md) · [MIT license](LICENSE) · [Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
@@ -14,7 +14,13 @@ Forever Companion brings optional desktop features to the Forever addon family. 
 
 [Download a main preview from GitHub Releases](https://github.com/JimmyMcBride/forever-companion/releases). Open the newest successful main build. Choose the Windows x86-64 setup.exe or Linux x86-64 AppImage and verify it against SHA256SUMS-preview. **Windows previews are unsigned unless the release explicitly confirms a signature.** Wait for signing if you are unsure.
 
-Each push or merge starts a [build](https://github.com/JimmyMcBride/forever-companion/actions/workflows/desktop.yml?query=branch%3Amain). Previews identify the exact commit even when several builds share a version number. They can contain untested changes. Back up settings and exports before installing. Companion’s update checker follows stable releases only.
+Each push or merge starts a [build](https://github.com/JimmyMcBride/forever-companion/actions/workflows/desktop.yml?query=branch%3Amain). Previews identify the exact commit even when several builds share a version number. They can contain untested changes. Back up settings and exports before installing. Preview builds accept newer signed previews and stable releases. Stable builds follow stable releases only.
+
+## Updating Companion
+
+After setup, Windows and Linux AppImage builds check GitHub on launch and every six hours while running. Choose **Update now** to install and restart, **Later** to skip this prompt, or **Update and enable auto-updates** to install this and future releases automatically. **Settings → Updates** includes a manual check and an **Automatic app updates** switch, off by default. This setting is independent of hourly price sync. Arch packages use the package manager.
+
+Updates verify a Tauri signature bound to the release version before installing. Windows publisher signing is separate. Versions before 0.4.0 require one manual upgrade.
 
 ## Try the app
 
